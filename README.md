@@ -1,6 +1,6 @@
-# MCSR Сабинск
+# MCSR
 
-Веб-приложение для квалификаций и плей-офф турниров MCSR Сабинск. Проект
+Веб-приложение для квалификаций и плей-офф турниров MCSR. Проект
 развивается по спецификациям из каталога [`documentation`](documentation/).
 
 ## Структура
@@ -138,24 +138,3 @@ pnpm audit:dependencies
 pnpm db:backup
 pnpm db:restore:rehearsal -- backups/<имя-файла>.dump --confirm
 ```
-
-## Текущее состояние реализации
-
-Реализованы этапы 1–9 MVP:
-
-- pnpm-монорепозиторий и CI с quality/E2E gates;
-- PostgreSQL и MinIO для локальной разработки;
-- Prisma-модель и полный административный цикл турниров, квалификации и плей-офф;
-- health endpoints и публичный API турниров/лидерборда/матчей;
-- русская адаптивная публичная страница с переключением турниров и дивизионов;
-- панели участника и завершённого матча на сохранённых данных;
-- защищённая админская авторизация с Argon2id, серверными сессиями, CSRF,
-  ограничением попыток входа и журналом действий;
-- импорт/reimport Ranked-матчей, расчёт лидерборда и ручные сетки 4/8/16;
-- CSP/security headers, request ID и структурированные HTTP/error logs;
-- Playwright smoke/E2E, performance budget и dependency audit;
-- безопасные команды backup и restore rehearsal.
-
-Следующий этап по [`documentation/11-roadmap.md`](documentation/11-roadmap.md) —
-production release: инфраструктура, секреты, миграции, smoke, мониторинг и
-runbook. Это последний этап MVP.
